@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Oppenheim Group – Real Estate</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ===== CSS CUSTOM PROPERTIES ===== */
+:root {
+  --gold:        #C9A84C;
+  --gold-light:  #D4AF37;
+  --gold-pale:   #e8d08a;
+  --black:       #000000;
+  --black-soft:  #0a0a0a;
+  --black-card:  #111111;
+  --black-mid:   #1a1a1a;
+  --white:       #ffffff;
+  --white-off:   #f5f5f0;
+  --grey-light:  #e0e0e0;
+  --grey-mid:    #888888;
+  --grey-dark:   #444444;
+
+  --font-serif:  'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-sans:   'Montserrat', Arial, sans-serif;
+
+  --ls-label:    0.18em;
+  --ls-nav:      0.14em;
+  --ls-wide:     0.25em;
+
+  --transition:  0.3s ease;
+  --section-pad: 100px 0;
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  background: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* ===== UTILITY ===== */
+.container      { max-width: 1320px; margin: 0 auto; padding: 0 40px; }
+.container-wide { max-width: 1600px; margin: 0 auto; padding: 0 40px; }
+.gold           { color: var(--gold); }
+.text-center    { text-align: center; }
+.text-right     { text-align: right; }
+.flex           { display: flex; }
+.flex-center    { display: flex; align-items: center; justify-content: center; }
+.grid           { display: grid; }
+
+.section-label {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+.gold-line {
+  width: 60px;
+  height: 2px;
+  background: var(--gold);
+  margin: 18px 0;
+}
+.gold-line.center { margin: 18px auto; }
+.btn-gold {
+  display: inline-block;
+  padding: 14px 36px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  transition: var(--transition);
+  cursor: pointer;
+  background: transparent;
+}
+.btn-gold:hover { background: var(--gold); color: var(--black); }
+.btn-gold-fill {
+  background: var(--gold);
+  color: var(--black);
+  padding: 14px 36px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  display: inline-block;
+  transition: var(--transition);
+  cursor: pointer;
+  border: 1px solid var(--gold);
+}
+.btn-gold-fill:hover { background: transparent; color: var(--gold); }
+
+/* ===========================
+   1. HEADER / NAVIGATION
+=========================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--black);
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+  height: 72px;
+  display: flex;
+  align-items: center;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 40px;
+}
+
+/* Social icons – left */
+.header-social {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+.header-social a {
+  color: var(--grey-light);
+  font-size: 13px;
+  transition: var(--transition);
+  line-height: 1;
+}
+.header-social a:hover { color: var(--gold); }
+
+/* Logo – center */
+.header-logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+.header-logo .logo-main {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 1;
+  white-space: nowrap;
+}
+.header-logo .logo-sub {
+  font-family: var(--font-sans);
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+/* Navigation – right */
+.header-nav { flex-shrink: 0; }
+.header-nav ul {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.header-nav a {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: var(--ls-nav);
+  text-transform: uppercase;
+  color: var(--grey-light);
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.header-nav a:hover { color: var(--gold); }
+
+/* Mobile hamburger */
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { width: 24px; height: 1.5px; background: var(--white); display: block; transition: var(--transition); }
+
+/* ===========================
+   2. HERO SECTION
+=========================== */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  overflow: hidden;
+  margin-top: 72px; /* header height */
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.55) 100%),
+    url('https://images.unsplash.com/photo-1613977257363-707ba9348227?w=1920&q=80') center/cover no-repeat;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 80px;
+  padding-left: 80px;
+}
+.hero-label {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(48px, 7vw, 96px);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--white);
+  max-width: 700px;
+  margin-bottom: 30px;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold-pale);
+}
+.hero-subtitle {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 36px;
+  max-width: 420px;
+  line-height: 1.8;
+}
+.hero-cta { display: flex; gap: 16px; align-items: center; }
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  right: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  z-index: 2;
+}
+.hero-scroll span {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  writing-mode: vertical-rl;
+}
+.hero-scroll .line {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+}
+
+/* ===========================
+   3. STATS TICKER
+=========================== */
+.stats-ticker {
+  background: var(--black-soft);
+  border-top: 1px solid rgba(201,168,76,0.2);
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+  padding: 24px 0;
+}
+.stats-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+.stat-item + .stat-item {
+  border-left: 1px solid rgba(201,168,76,0.2);
+}
+.stat-number {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--gold);
+  line-height: 1;
+}
+.stat-label {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--grey-mid);
+}
+
+/* ===========================
+   4. FEATURED LISTINGS
+=========================== */
+.featured-listings {
+  background: var(--black-soft);
+  padding: 100px 0;
+}
+.listings-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 60px;
+}
+.listings-header-left { }
+.listings-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.listings-eyebrow::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  margin-top: 10px;
+}
+.listings-title {
+  font-family: var(--font-serif);
+  font-size: clamp(38px, 5vw, 64px);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.1;
+}
+
+/* Property Cards Grid */
+.properties-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+}
+
+/* Featured large card */
+.property-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--black-card);
+}
+.property-card:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.property-card-img {
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+  display: block;
+}
+.property-card:first-child .property-card-img { min-height: 520px; }
+.property-card:hover .property-card-img { transform: scale(1.05); }
+
+.property-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 50%, transparent 100%);
+  transition: var(--transition);
+}
+.property-card:hover .property-card-overlay {
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0.1) 100%);
+}
+.property-card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px;
+}
+.property-price {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+.property-card:first-child .property-price { font-size: 32px; }
+.property-gold-line {
+  width: 30px;
+  height: 1px;
+  background: var(--gold);
+  margin: 8px 0;
+}
+.property-address {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.5;
+}
+.property-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--gold);
+  color: var(--black);
+  font-family: var(--font-sans);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  padding: 5px 10px;
+}
+
+/* Placeholder images using gradients */
+.prop-img-1 {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  min-height: 260px;
+}
+.prop-img-2 { background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%); }
+.prop-img-3 { background: linear-gradient(135deg, #1a1508 0%, #2d2410 100%); }
+.prop-img-4 { background: linear-gradient(135deg, #0d1f2d 0%, #1a3a4a 100%); }
+.prop-img-5 { background: linear-gradient(135deg, #1f0d0d 0%, #2d1a1a 100%); }
+
+/* ===========================
+   5. ABOUT SECTION
+=========================== */
+.about-section {
+  background: var(--black);
+  padding: 120px 0;
+  overflow: hidden;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.about-img-wrap {
+  position: relative;
+}
+.about-main-img {
+  width: 100%;
+  height: 600px;
+  object-fit: cover;
+  background: linear-gradient(135deg, #1a1a2e 0%, #0d0d1a 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+.about-accent-img {
+  position: absolute;
+  bottom: -40px;
+  right: -40px;
+  width: 200px;
+  height: 200px;
+  background: linear-gradient(135deg, #2a1a00 0%, #4a2f00 100%);
+  border: 3px solid var(--gold);
+}
+.about-text { }
+.about-title {
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 4vw, 54px);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 28px;
+}
+.about-title em { font-style: italic; color: var(--gold-pale); }
+.about-body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.9;
+  margin-bottom: 24px;
+}
+.about-signature {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-style: italic;
+  color: var(--gold);
+  margin: 36px 0 10px;
+}
+.about-sig-name {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--grey-mid);
+}
+
+/* ===========================
+   6. AGENTS / TEAM
+=========================== */
+.agents-section {
+  background: var(--black-mid);
+  padding: var(--section-pad);
+}
+.agents-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.agents-title {
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.agents-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+.agent-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.agent-img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  display: block;
+}
+.agent-card:hover .agent-img { transform: scale(1.05); }
+
+/* Placeholder agent images */
+.agent-img-1 { background: linear-gradient(180deg, #2a2a2a 0%, #111 100%); }
+.agent-img-2 { background: linear-gradient(180deg, #252525 0%, #0d0d0d 100%); }
+.agent-img-3 { background: linear-gradient(180deg, #2d2d2d 0%, #141414 100%); }
+.agent-img-4 { background: linear-gradient(180deg, #222222 0%, #0a0a0a 100%); }
+
+.agent-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 50%);
+}
+.agent-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px;
+  transform: translateY(30px);
+  transition: transform 0.4s ease;
+}
+.agent-card:hover .agent-info { transform: translateY(0); }
+.agent-name {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.agent-role {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.agent-gold-line {
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+  margin-bottom: 10px;
+}
+.agent-contact {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  color: rgba(255,255,255,0.65);
+  opacity: 0;
+  transition: opacity 0.4s ease 0.1s;
+}
+.agent-card:hover .agent-contact { opacity: 1; }
+
+/* ===========================
+   7. SEARCH / MAP SECTION
+=========================== */
+.search-section {
+  background: var(--black);
+  padding: 80px 0;
+  text-align: center;
+}
+.search-title {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+.search-subtitle {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--grey-mid);
+  letter-spacing: 0.08em;
+  margin-bottom: 48px;
+}
+.search-bar {
+  display: flex;
+  max-width: 700px;
+  margin: 0 auto 24px;
+  border: 1px solid rgba(201,168,76,0.4);
+}
+.search-bar input {
+  flex: 1;
+  padding: 18px 24px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+}
+.search-bar input::placeholder { color: rgba(255,255,255,0.35); }
+.search-bar button {
+  padding: 18px 32px;
+  background: var(--gold);
+  border: none;
+  color: var(--black);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.search-bar button:hover { background: var(--gold-light); }
+.search-filters {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.filter-pill {
+  padding: 8px 20px;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.6);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.filter-pill:hover, .filter-pill.active {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ===========================
+   8. OFFICES SECTION
+=========================== */
+.offices-section {
+  background: var(--black-soft);
+  padding: var(--section-pad);
+}
+.offices-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.offices-title {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.offices-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.office-card {
+  position: relative;
+  overflow: hidden;
+  height: 340px;
+}
+.office-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.office-card:hover .office-img { transform: scale(1.06); }
+
+/* Placeholder office backgrounds */
+.office-img-1 { background: linear-gradient(135deg, #1a0a00 0%, #3d1f00 100%); }
+.office-img-2 { background: linear-gradient(135deg, #001a0a 0%, #003d1f 100%); }
+.office-img-3 { background: linear-gradient(135deg, #00001a 0%, #00003d 100%); }
+
+.office-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);
+}
+.office-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 28px;
+}
+.office-city {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+.office-address {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.6;
+}
+.office-gold-line {
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+  margin: 10px 0;
+}
+
+/* ===========================
+   9. PRESS / MEDIA SECTION
+=========================== */
+.press-section {
+  background: var(--black);
+  padding: var(--section-pad);
+}
+.press-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+.press-title {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.press-logos {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1px;
+  border: 1px solid rgba(201,168,76,0.15);
+  margin-bottom: 70px;
+}
+.press-logo-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+  border-right: 1px solid rgba(201,168,76,0.15);
+  filter: grayscale(100%) brightness(0.6);
+  transition: var(--transition);
+  cursor: pointer;
+}
+.press-logo-item:last-child { border-right: none; }
+.press-logo-item:hover { filter: none; }
+.press-logo-item span {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--white);
+  text-transform: uppercase;
+}
+
+.press-articles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+.press-article {
+  border: 1px solid rgba(201,168,76,0.15);
+  padding: 28px;
+  transition: var(--transition);
+  cursor: pointer;
+}
+.press-article:hover { border-color: var(--gold); }
+.press-article-source {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+.press-article-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--white);
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+.press-article-excerpt {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--grey-mid);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+.press-article-link {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--gold);
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 2px;
+  display: inline-block;
+  transition: var(--transition);
+}
+.press-article-link:hover { opacity: 0.7; }
+
+/* ===========================
+   10. LIFESTYLE MAGAZINE
+=========================== */
+.magazine-section {
+  background: var(--white-off);
+  padding: 100px 0;
+  position: relative;
+  overflow: hidden;
+}
+.magazine-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  align-items: stretch;
+}
+.magazine-left {
+  padding: 60px 60px 60px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.magazine-label {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+.magazine-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--grey-dark);
+  margin-bottom: 8px;
+}
+.magazine-title {
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 4.5vw, 60px);
+  font-weight: 300;
+  color: var(--black);
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+.magazine-title em { font-style: italic; color: var(--gold); }
+.magazine-divider {
+  width: 50px;
+  height: 2px;
+  background: var(--gold);
+  margin-bottom: 24px;
+}
+.magazine-body {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--grey-dark);
+  line-height: 1.9;
+  margin-bottom: 36px;
+}
+.magazine-btn {
+  display: inline-block;
+  padding: 14px 36px;
+  border: 1px solid var(--black);
+  color: var(--black);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  transition: var(--transition);
+  cursor: pointer;
+  align-self: flex-start;
+}
+.magazine-btn:hover { background: var(--black); color: var(--white); }
+
+.magazine-right {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+}
+.mag-cover {
+  overflow: hidden;
+  position: relative;
+}
+.mag-cover img,
+.mag-cover-bg {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.mag-cover:hover img,
+.mag-cover:hover .mag-cover-bg { transform: scale(1.04); }
+
+/* Placeholder mag covers */
+.mag-bg-1 { background: linear-gradient(160deg, #c9a84c33 0%, #f5f5f0 100%); min-height: 300px; }
+.mag-bg-2 { background: linear-gradient(160deg, #e8d08a22 0%, #e0e0e0 100%); min-height: 300px; }
+.mag-bg-3 { background: linear-gradient(160deg, #d4af3733 0%, #f0ede8 100%); min-height: 300px; }
+.mag-bg-4 { background: linear-gradient(160deg, #c9a84c22 0%, #e8e8e0 100%); min-height: 300px; }
+
+.mag-cover-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px 16px;
+  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-style: italic;
+  color: var(--white);
+}
+
+/* Gold vertical accent stripe */
+.magazine-accent {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 6px;
+  background: linear-gradient(to bottom, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+}
+
+/* ===========================
+   11. CONTACT SECTION
+=========================== */
+.contact-section {
+  position: relative;
+  min-height: 600px;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+}
+.contact-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.3) 100%),
+    linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+}
+.contact-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  width: 100%;
+}
+
+/* Vertical "CONTACT US" text */
+.contact-vertical-text {
+  display: flex;
+  align-items: center;
+  padding: 60px 40px;
+  border-right: 1px solid rgba(201,168,76,0.3);
+}
+.contact-vertical-label {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.contact-content {
+  padding: 80px 80px 80px 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.contact-text-col { }
+.contact-title {
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 4vw, 58px);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 24px;
+}
+.contact-title em { font-style: italic; color: var(--gold-pale); }
+.contact-body {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.9;
+  margin-bottom: 36px;
+}
+.contact-offices { }
+.contact-office-item {
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+}
+.contact-office-item:first-child { padding-top: 0; }
+.contact-office-city {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.contact-office-addr {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+}
+.contact-office-phone {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 0.06em;
+  margin-top: 4px;
+}
+
+/* Contact Form */
+.contact-form-col { }
+.contact-form { display: flex; flex-direction: column; gap: 16px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-group { display: flex; flex-direction: column; }
+.form-group label {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(201,168,76,0.3);
+  padding: 14px 16px;
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  outline: none;
+  transition: border-color var(--transition);
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(255,255,255,0.3);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--gold); }
+.form-group textarea { height: 100px; resize: vertical; }
+.form-group select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23C9A84C'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  cursor: pointer;
+}
+.form-group select option { background: var(--black-card); }
+.form-submit {
+  margin-top: 8px;
+}
+
+/* ===========================
+   12. FOOTER
+=========================== */
+footer {
+  background: var(--black);
+  border-top: 1px solid rgba(201,168,76,0.2);
+}
+.footer-top {
+  padding: 60px 0 40px;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+.footer-logo .logo-main {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 1;
+}
+.footer-logo .logo-sub {
+  font-family: var(--font-sans);
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 5px;
+}
+.footer-tagline {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.7;
+  margin-top: 16px;
+  max-width: 200px;
+}
+
+.footer-nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.footer-nav-col h4 {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.footer-nav-col ul { display: flex; flex-direction: column; gap: 10px; }
+.footer-nav-col a {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.06em;
+  transition: var(--transition);
+}
+.footer-nav-col a:hover { color: var(--gold); }
+
+.footer-social h4 {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.footer-social-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.footer-social-icon {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(201,168,76,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.5);
+  font-size: 12px;
+  transition: var(--transition);
+  cursor: pointer;
+}
+.footer-social-icon:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.footer-newsletter input {
+  width: 100%;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(201,168,76,0.3);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  outline: none;
+  margin-bottom: 8px;
+}
+.footer-newsletter input::placeholder { color: rgba(255,255,255,0.3); }
+.footer-newsletter button {
+  width: 100%;
+  padding: 12px;
+  background: var(--gold);
+  border: none;
+  color: var(--black);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.footer-newsletter button:hover { background: var(--gold-light); }
+
+.footer-bottom {
+  padding: 20px 0;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer-bottom-left {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.06em;
+}
+.footer-bottom-right {
+  display: flex;
+  gap: 24px;
+}
+.footer-bottom-right a {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.06em;
+  transition: var(--transition);
+}
+.footer-bottom-right a:hover { color: var(--gold); }
+
+/* ===========================
+   PROPERTY IMAGE OVERLAYS
+   (used for card previews)
+=========================== */
+.prop-visual {
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+  overflow: hidden;
+}
+.prop-visual-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.prop-icon {
+  color: rgba(201,168,76,0.15);
+  font-size: 60px;
+}
+
+/* ===========================
+   ANIMATIONS
+=========================== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-up { animation: fadeUp 0.8s ease both; }
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 1200px) {
+  .properties-grid { grid-template-columns: repeat(3, 1fr); }
+  .property-card:first-child { grid-column: span 2; grid-row: span 1; }
+  .property-card:first-child .property-card-img { min-height: 260px; }
+  .agents-grid { grid-template-columns: repeat(2, 1fr); }
+  .press-logos { grid-template-columns: repeat(3, 1fr); }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .footer-nav { grid-column: span 2; }
+}
+
+@media (max-width: 900px) {
+  .header-social { display: none; }
+  .header-nav ul { gap: 16px; }
+  .header-nav a { font-size: 9px; }
+  .hero-content { padding-left: 40px; }
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .offices-grid { grid-template-columns: 1fr 1fr; }
+  .press-articles { grid-template-columns: 1fr; }
+  .magazine-inner { grid-template-columns: 1fr; }
+  .magazine-left { padding: 48px 40px; }
+  .contact-content { grid-template-columns: 1fr; gap: 40px; }
+  .footer-top { grid-template-columns: 1fr; }
+  .footer-nav { grid-column: auto; grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 640px) {
+  .container { padding: 0 20px; }
+  .container-wide { padding: 0 20px; }
+  .header-nav { display: none; }
+  .hamburger { display: flex; }
+  .properties-grid { grid-template-columns: 1fr; }
+  .property-card:first-child { grid-column: span 1; }
+  .agents-grid { grid-template-columns: 1fr; }
+  .stats-inner { flex-wrap: wrap; }
+  .stat-item { min-width: 40%; }
+  .stat-item + .stat-item { border-left: none; border-top: 1px solid rgba(201,168,76,0.2); }
+  .press-logos { grid-template-columns: repeat(2, 1fr); }
+  .offices-grid { grid-template-columns: 1fr; }
+  .footer-nav { grid-template-columns: 1fr; }
+  .contact-inner { grid-template-columns: 1fr; }
+  .contact-vertical-text { display: none; }
+  .contact-content { padding: 48px 24px; }
+  .magazine-right { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+}
+
+/* ===========================
+   ELEMENTOR COMPATIBILITY NOTES
+   Import as Custom HTML widget or
+   use as full-page Elementor template
+=========================== */
+</style>
+</head>
+
+<body>
+
+<!-- ============================================================
+     1. HEADER / NAVIGATION
+============================================================ -->
+<header class="site-header">
+  <div class="header-inner">
+
+    <!-- Social Icons – Left -->
+    <div class="header-social">
+      <a href="#" aria-label="Website"><i class="fas fa-globe"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+      <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="X / Twitter"><i class="fab fa-x-twitter"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+    </div>
+
+    <!-- Logo – Center -->
+    <div class="header-logo">
+      <div class="logo-main">The Oppenheim Group</div>
+      <div class="logo-sub">Real Estate</div>
+    </div>
+
+    <!-- Navigation – Right -->
+    <nav class="header-nav">
+      <ul>
+        <li><a href="#listings">Properties</a></li>
+        <li><a href="#search">Buyers</a></li>
+        <li><a href="#search">Sellers</a></li>
+        <li><a href="#offices">Offices</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#press">In The Media</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </nav>
+
+    <!-- Mobile hamburger -->
+    <div class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+
+  </div>
+</header>
+
+
+<!-- ============================================================
+     2. HERO SECTION
+============================================================ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+
+  <div class="hero-content">
+    <div class="hero-label">Los Angeles &nbsp;·&nbsp; Newport Beach &nbsp;·&nbsp; New York</div>
+    <h1 class="hero-title animate-up">
+      Where <em>Luxury</em><br>
+      Meets<br>
+      Distinction
+    </h1>
+    <p class="hero-subtitle animate-up delay-1">
+      The Oppenheim Group represents the world's finest<br>
+      residential real estate — from Malibu to Manhattan.
+    </p>
+    <div class="hero-cta animate-up delay-2">
+      <a href="#listings" class="btn-gold-fill">View Listings</a>
+      <a href="#contact" class="btn-gold">Contact Us</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     3. STATS TICKER
+============================================================ -->
+<section class="stats-ticker">
+  <div class="container">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="stat-number">$3B+</div>
+        <div class="stat-label">In Annual Sales</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">100+</div>
+        <div class="stat-label">Elite Agents</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">4</div>
+        <div class="stat-label">Office Locations</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">15+</div>
+        <div class="stat-label">Years of Excellence</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">#1</div>
+        <div class="stat-label">Luxury Brokerage LA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     4. FEATURED LISTINGS
+============================================================ -->
+<section class="featured-listings" id="listings">
+  <div class="container-wide">
+
+    <div class="listings-header">
+      <div class="listings-header-left">
+        <div class="listings-eyebrow">Exclusive Properties</div>
+        <h2 class="listings-title">Featured<br>Listings</h2>
+      </div>
+      <a href="#" class="btn-gold">View All +</a>
+    </div>
+
+    <div class="properties-grid">
+
+      <!-- Card 1 – Large Feature -->
+      <article class="property-card" style="min-height:520px;">
+        <div class="prop-img-1 prop-visual" style="min-height:520px;">
+          <div class="prop-visual-inner"><i class="fas fa-building prop-icon"></i></div>
+        </div>
+        <div class="property-card-overlay"></div>
+        <div class="property-tag">New Listing</div>
+        <div class="property-card-info">
+          <div class="property-price">$30,000,000</div>
+          <div class="property-gold-line"></div>
+          <div class="property-address">
+            1200 Stone Canyon Rd<br>
+            Bel Air, CA 90077
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="property-card">
+        <div class="prop-img-2 prop-visual" style="min-height:260px;">
+          <div class="prop-visual-inner"><i class="fas fa-home prop-icon"></i></div>
+        </div>
+        <div class="property-card-overlay"></div>
+        <div class="property-card-info">
+          <div class="property-price">$24,900,000</div>
+          <div class="property-gold-line"></div>
+          <div class="property-address">
+            9560 Sunset Blvd<br>
+            Beverly Hills, CA 90210
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="property-card">
+        <div class="prop-img-3 prop-visual" style="min-height:260px;">
+          <div class="prop-visual-inner"><i class="fas fa-home prop-icon"></i></div>
+        </div>
+        <div class="property-card-overlay"></div>
+        <div class="property-tag">Price Reduced</div>
+        <div class="property-card-info">
+          <div class="property-price">$21,400,000</div>
+          <div class="property-gold-line"></div>
+          <div class="property-address">
+            22714 Pacific Coast Hwy<br>
+            Malibu, CA 90265
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="property-card">
+        <div class="prop-img-4 prop-visual" style="min-height:260px;">
+          <div class="prop-visual-inner"><i class="fas fa-building prop-icon"></i></div>
+        </div>
+        <div class="property-card-overlay"></div>
+        <div class="property-card-info">
+          <div class="property-price">$18,200,000</div>
+          <div class="property-gold-line"></div>
+          <div class="property-address">
+            808 Hillcrest Rd<br>
+            Newport Beach, CA 92660
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="property-card">
+        <div class="prop-img-5 prop-visual" style="min-height:260px;">
+          <div class="prop-visual-inner"><i class="fas fa-home prop-icon"></i></div>
+        </div>
+        <div class="property-card-overlay"></div>
+        <div class="property-card-info">
+          <div class="property-price">$14,900,000</div>
+          <div class="property-gold-line"></div>
+          <div class="property-address">
+            400 S Mapleton Dr<br>
+            Holmby Hills, CA 90024
+          </div>
+        </div>
+      </article>
+
+    </div><!-- /properties-grid -->
+  </div>
+</section>
+
+
+<!-- ============================================================
+     5. ABOUT SECTION
+============================================================ -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <!-- Image Column -->
+      <div class="about-img-wrap">
+        <div class="about-main-img">
+          <div style="width:100%;height:600px;background:linear-gradient(160deg,#1a1520 0%,#0d0d1a 100%);display:flex;align-items:center;justify-content:center;">
+            <i class="fas fa-award" style="font-size:80px;color:rgba(201,168,76,0.15);"></i>
+          </div>
+        </div>
+        <div class="about-accent-img"></div>
+      </div>
+
+      <!-- Text Column -->
+      <div class="about-text">
+        <div class="section-label">Who We Are</div>
+        <div class="gold-line"></div>
+        <h2 class="about-title">
+          Setting the Standard<br>
+          in <em>Luxury</em> Real Estate
+        </h2>
+        <p class="about-body">
+          Founded by twin brothers Jason and Brett Oppenheim, The Oppenheim Group
+          is one of the most recognizable and respected real estate brokerages in
+          Los Angeles. With offices spanning Beverly Hills, Newport Beach, West Hollywood,
+          and New York, we represent buyers and sellers of the finest properties across
+          Southern California and beyond.
+        </p>
+        <p class="about-body">
+          Our agents are industry leaders — combining deep market knowledge with
+          an uncompromising commitment to client service. Whether you are searching
+          for a Bel Air estate or a Malibu compound, we deliver results that exceed
+          every expectation.
+        </p>
+        <div class="about-signature">Jason &amp; Brett Oppenheim</div>
+        <div class="about-sig-name">Co-Founders &amp; Brokers</div>
+        <div style="margin-top:32px;">
+          <a href="#contact" class="btn-gold">Get In Touch</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     6. AGENTS / TEAM
+============================================================ -->
+<section class="agents-section" id="agents">
+  <div class="container-wide">
+
+    <div class="agents-header">
+      <div class="section-label">Our People</div>
+      <div class="gold-line center"></div>
+      <h2 class="agents-title">Meet the Agents</h2>
+    </div>
+
+    <div class="agents-grid">
+
+      <div class="agent-card">
+        <div class="agent-img agent-img-1" style="height:420px;display:flex;align-items:center;justify-content:center;">
+          <i class="fas fa-user" style="font-size:60px;color:rgba(201,168,76,0.12);"></i>
+        </div>
+        <div class="agent-overlay"></div>
+        <div class="agent-info">
+          <div class="agent-role">Co-Founder &amp; Broker</div>
+          <div class="agent-gold-line"></div>
+          <div class="agent-name">Jason Oppenheim</div>
+          <div class="agent-contact">jason@oppenheim.com</div>
+        </div>
+      </div>
+
+      <div class="agent-card">
+        <div class="agent-img agent-img-2" style="height:420px;display:flex;align-items:center;justify-content:center;">
+          <i class="fas fa-user" style="font-size:60px;color:rgba(201,168,76,0.12);"></i>
+        </div>
+        <div class="agent-overlay"></div>
+        <div class="agent-info">
+          <div class="agent-role">Co-Founder &amp; Broker</div>
+          <div class="agent-gold-line"></div>
+          <div class="agent-name">Brett Oppenheim</div>
+          <div class="agent-contact">brett@oppenheim.com</div>
+        </div>
+      </div>
+
+      <div class="agent-card">
+        <div class="agent-img agent-img-3" style="height:420px;display:flex;align-items:center;justify-content:center;">
+          <i class="fas fa-user" style="font-size:60px;color:rgba(201,168,76,0.12);"></i>
+        </div>
+        <div class="agent-overlay"></div>
+        <div class="agent-info">
+          <div class="agent-role">Senior Agent</div>
+          <div class="agent-gold-line"></div>
+          <div class="agent-name">Chrishell Stause</div>
+          <div class="agent-contact">chrishell@oppenheim.com</div>
+        </div>
+      </div>
+
+      <div class="agent-card">
+        <div class="agent-img agent-img-4" style="height:420px;display:flex;align-items:center;justify-content:center;">
+          <i class="fas fa-user" style="font-size:60px;color:rgba(201,168,76,0.12);"></i>
+        </div>
+        <div class="agent-overlay"></div>
+        <div class="agent-info">
+          <div class="agent-role">Senior Agent</div>
+          <div class="agent-gold-line"></div>
+          <div class="agent-name">Mary Fitzgerald</div>
+          <div class="agent-contact">mary@oppenheim.com</div>
+        </div>
+      </div>
+
+    </div><!-- /agents-grid -->
+
+    <div style="text-align:center;margin-top:48px;">
+      <a href="#" class="btn-gold">View All Agents +</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     7. PROPERTY SEARCH
+============================================================ -->
+<section class="search-section" id="search">
+  <div class="container">
+    <div class="section-label" style="display:inline-block;">Find Your Property</div>
+    <div class="gold-line center"></div>
+    <h2 class="search-title">Search Exceptional Homes</h2>
+    <p class="search-subtitle">Explore our curated portfolio of the world's finest residential properties</p>
+
+    <div class="search-bar">
+      <input type="text" placeholder="Location, Address, ZIP or MLS #">
+      <button type="submit"><i class="fas fa-search"></i> &nbsp;Search</button>
+    </div>
+
+    <div class="search-filters">
+      <span class="filter-pill active">All</span>
+      <span class="filter-pill">For Sale</span>
+      <span class="filter-pill">For Lease</span>
+      <span class="filter-pill">Beverly Hills</span>
+      <span class="filter-pill">Malibu</span>
+      <span class="filter-pill">Bel Air</span>
+      <span class="filter-pill">Newport Beach</span>
+      <span class="filter-pill">Hollywood Hills</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     8. OFFICES
+============================================================ -->
+<section class="offices-section" id="offices">
+  <div class="container-wide">
+
+    <div class="offices-header">
+      <div class="section-label">Our Locations</div>
+      <div class="gold-line center"></div>
+      <h2 class="offices-title">Our Offices</h2>
+    </div>
+
+    <div class="offices-grid">
+
+      <div class="office-card">
+        <div class="office-img office-img-1" style="height:340px;display:flex;align-items:center;justify-content:center;">
+          <i class="fas fa-map-marker-alt" style="font-size:50px;color:rgba(201,168,76,0.2);"></i>
+        </div>
+        <div class="office-overlay"></div>
+        <div class="office-info">
+          <div class="office-city">Beverly Hills</div>
+          <div class="office-gold-line"></div>
+          <div class="office-address">
+            9454 Wilshire Blvd, Suite 600<br>
+            Beverly Hills, CA 90212<br>
+            +1 (424) 230-3700
+          </div>
+        </div>
+      </div>
+
+      <div class="office-card">
+        <div class="office-img office-img-2" style="height:340px;display:flex;align-items:center;justify-content:center;">
+          <i class="fas fa-map-marker-alt" style="font-size:50px;color:rgba(201,168,76,0.2);"></i>
+        </div>
+        <div class="office-overlay"></div>
+        <div class="office-info">
+          <div class="office-city">Newport Beach</div>
+          <div class="office-gold-line"></div>
+          <div class="office-address">
+            1301 Dove St, Suite 1080<br>
+            Newport Beach, CA 92660<br>
+            +1 (949) 706-9455
+          </div>
+        </div>
+      </div>
+
+      <div class="office-card">
+        <div class="office-img office-img-3" style="height:340px;display:flex;align-items:center;justify-content:center;">
+          <i class="fas fa-map-marker-alt" style="font-size:50px;color:rgba(201,168,76,0.2);"></i>
+        </div>
+        <div class="office-overlay"></div>
+        <div class="office-info">
+          <div class="office-city">West Hollywood</div>
+          <div class="office-gold-line"></div>
+          <div class="office-address">
+            8752 Sunset Blvd<br>
+            West Hollywood, CA 90069<br>
+            +1 (310) 623-0300
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     9. PRESS / IN THE MEDIA
+============================================================ -->
+<section class="press-section" id="press">
+  <div class="container-wide">
+
+    <div class="press-header">
+      <div class="section-label">In The Media</div>
+      <div class="gold-line center"></div>
+      <h2 class="press-title">As Seen In</h2>
+    </div>
+
+    <!-- Press Logos -->
+    <div class="press-logos">
+      <div class="press-logo-item"><span>Forbes</span></div>
+      <div class="press-logo-item"><span>The Wall Street Journal</span></div>
+      <div class="press-logo-item"><span>Architectural Digest</span></div>
+      <div class="press-logo-item"><span>Variety</span></div>
+      <div class="press-logo-item"><span>The Hollywood Reporter</span></div>
+      <div class="press-logo-item"><span>Mansion Global</span></div>
+    </div>
+
+    <!-- Articles -->
+    <div class="press-articles">
+
+      <article class="press-article">
+        <div class="press-article-source">Forbes &nbsp;·&nbsp; 2024</div>
+        <h3 class="press-article-title">How The Oppenheim Group Became LA's Most Iconic Real Estate Firm</h3>
+        <p class="press-article-excerpt">From a boutique Beverly Hills agency to a billion-dollar brokerage, the story of Jason and Brett Oppenheim's rise to the top of luxury real estate.</p>
+        <a href="#" class="press-article-link">Read More →</a>
+      </article>
+
+      <article class="press-article">
+        <div class="press-article-source">Architectural Digest &nbsp;·&nbsp; 2024</div>
+        <h3 class="press-article-title">Inside the Most Spectacular Properties of 2024</h3>
+        <p class="press-article-excerpt">A curated look at the extraordinary homes that defined the year — each one handled with the signature precision of The Oppenheim Group's elite agents.</p>
+        <a href="#" class="press-article-link">Read More →</a>
+      </article>
+
+      <article class="press-article">
+        <div class="press-article-source">WSJ Mansion &nbsp;·&nbsp; 2024</div>
+        <h3 class="press-article-title">Luxury Real Estate's New Power Players</h3>
+        <p class="press-article-excerpt">The Oppenheim Group tops the rankings again with record-breaking closings across Los Angeles, Malibu, and the exclusive Newport Beach corridor.</p>
+        <a href="#" class="press-article-link">Read More →</a>
+      </article>
+
+    </div>
+
+    <div style="text-align:center;margin-top:48px;">
+      <a href="#" class="btn-gold">View All Press +</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     10. LIFESTYLE MAGAZINE — SUNSET LIVING
+============================================================ -->
+<section class="magazine-section" id="magazine">
+  <div class="container-wide">
+    <div class="magazine-inner">
+
+      <!-- Left Text -->
+      <div class="magazine-left">
+        <div class="magazine-label">Exclusive Publication</div>
+        <div class="magazine-eyebrow">Sunset Living</div>
+        <h2 class="magazine-title">
+          Our <em>Lifestyle</em><br>
+          Magazine
+        </h2>
+        <div class="magazine-divider"></div>
+        <p class="magazine-body">
+          Sunset Living is the official luxury lifestyle publication of The Oppenheim Group.
+          Each issue features stunning editorial photography, exclusive property spotlights,
+          interior design inspiration, travel guides, and conversations with the world's
+          most influential tastemakers.
+        </p>
+        <p class="magazine-body">
+          Subscribe to receive your complimentary digital edition and be the first to
+          discover our most exclusive off-market listings and private client events.
+        </p>
+        <a href="#" class="magazine-btn">Read the Latest Issue</a>
+      </div>
+
+      <!-- Right – Magazine Covers Grid -->
+      <div class="magazine-right">
+
+        <div class="mag-cover">
+          <div class="mag-bg-1" style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;">
+            <i class="fas fa-sun" style="font-size:40px;color:rgba(201,168,76,0.4);"></i>
+            <span style="font-family:'Cormorant Garamond',serif;font-size:18px;color:#888;font-style:italic;">Issue No. 12</span>
+          </div>
+          <div class="mag-cover-label">Spring 2024 · Malibu Edition</div>
+        </div>
+
+        <div class="mag-cover">
+          <div class="mag-bg-2" style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;">
+            <i class="fas fa-star" style="font-size:40px;color:rgba(201,168,76,0.4);"></i>
+            <span style="font-family:'Cormorant Garamond',serif;font-size:18px;color:#888;font-style:italic;">Issue No. 11</span>
+          </div>
+          <div class="mag-cover-label">Winter 2024 · Aspen Special</div>
+        </div>
+
+        <div class="mag-cover">
+          <div class="mag-bg-3" style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;">
+            <i class="fas fa-leaf" style="font-size:40px;color:rgba(201,168,76,0.4);"></i>
+            <span style="font-family:'Cormorant Garamond',serif;font-size:18px;color:#888;font-style:italic;">Issue No. 10</span>
+          </div>
+          <div class="mag-cover-label">Fall 2023 · Bel Air Estates</div>
+        </div>
+
+        <div class="mag-cover">
+          <div class="mag-bg-4" style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;">
+            <i class="fas fa-water" style="font-size:40px;color:rgba(201,168,76,0.4);"></i>
+            <span style="font-family:'Cormorant Garamond',serif;font-size:18px;color:#888;font-style:italic;">Issue No. 9</span>
+          </div>
+          <div class="mag-cover-label">Summer 2023 · Newport Coast</div>
+        </div>
+
+        <!-- Gold vertical accent stripe (right edge) -->
+        <div class="magazine-accent"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     11. CONTACT SECTION
+============================================================ -->
+<section class="contact-section" id="contact">
+  <div class="contact-bg"></div>
+
+  <div class="contact-inner container-wide">
+
+    <!-- Vertical "CONTACT US" label -->
+    <div class="contact-vertical-text">
+      <div class="contact-vertical-label">Contact Us</div>
+    </div>
+
+    <!-- Main content -->
+    <div class="contact-content">
+
+      <!-- Left – Text + Offices -->
+      <div class="contact-text-col">
+        <div class="section-label">Get In Touch</div>
+        <div class="gold-line"></div>
+        <h2 class="contact-title">
+          Let's Start<br>
+          <em>Your Journey</em>
+        </h2>
+        <p class="contact-body">
+          Whether you are buying, selling, or simply exploring what's possible —
+          our team is ready to guide you through every step with unmatched expertise
+          and discretion. Reach out to your nearest office or send us a message directly.
+        </p>
+
+        <div class="contact-offices">
+          <div class="contact-office-item">
+            <div class="contact-office-city">Beverly Hills</div>
+            <div class="contact-office-addr">9454 Wilshire Blvd, Suite 600, Beverly Hills CA 90212</div>
+            <div class="contact-office-phone">+1 (424) 230-3700</div>
+          </div>
+          <div class="contact-office-item">
+            <div class="contact-office-city">Newport Beach</div>
+            <div class="contact-office-addr">1301 Dove St, Suite 1080, Newport Beach CA 92660</div>
+            <div class="contact-office-phone">+1 (949) 706-9455</div>
+          </div>
+          <div class="contact-office-item">
+            <div class="contact-office-city">West Hollywood</div>
+            <div class="contact-office-addr">8752 Sunset Blvd, West Hollywood CA 90069</div>
+            <div class="contact-office-phone">+1 (310) 623-0300</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right – Contact Form -->
+      <div class="contact-form-col">
+        <form class="contact-form" onsubmit="return false;">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cf-first">First Name</label>
+              <input type="text" id="cf-first" placeholder="Your first name">
+            </div>
+            <div class="form-group">
+              <label for="cf-last">Last Name</label>
+              <input type="text" id="cf-last" placeholder="Your last name">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cf-email">Email Address</label>
+            <input type="email" id="cf-email" placeholder="your@email.com">
+          </div>
+
+          <div class="form-group">
+            <label for="cf-phone">Phone Number</label>
+            <input type="tel" id="cf-phone" placeholder="+1 (000) 000-0000">
+          </div>
+
+          <div class="form-group">
+            <label for="cf-interest">I Am Interested In</label>
+            <select id="cf-interest">
+              <option value="" disabled selected>Select your interest</option>
+              <option>Buying a Property</option>
+              <option>Selling a Property</option>
+              <option>Leasing</option>
+              <option>Investment Consulting</option>
+              <option>Joining Our Team</option>
+              <option>General Enquiry</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cf-budget">Budget Range</label>
+            <select id="cf-budget">
+              <option value="" disabled selected>Select budget</option>
+              <option>Under $5M</option>
+              <option>$5M – $10M</option>
+              <option>$10M – $20M</option>
+              <option>$20M – $50M</option>
+              <option>$50M+</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" placeholder="Tell us about your ideal property or enquiry…"></textarea>
+          </div>
+
+          <div class="form-submit">
+            <button type="submit" class="btn-gold-fill" style="width:100%;text-align:center;border:none;padding:16px;">
+              Send Message
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+    </div><!-- /contact-content -->
+  </div><!-- /contact-inner -->
+</section>
+
+
+<!-- ============================================================
+     12. FOOTER
+============================================================ -->
+<footer>
+
+  <div class="container">
+    <div class="footer-top">
+
+      <!-- Brand -->
+      <div>
+        <div class="footer-logo">
+          <div class="logo-main">The Oppenheim Group</div>
+          <div class="logo-sub">Real Estate</div>
+        </div>
+        <p class="footer-tagline">
+          Representing the world's finest residential real estate since 2008.
+        </p>
+      </div>
+
+      <!-- Navigation Links -->
+      <div class="footer-nav">
+
+        <div class="footer-nav-col">
+          <h4>Properties</h4>
+          <ul>
+            <li><a href="#">For Sale</a></li>
+            <li><a href="#">For Lease</a></li>
+            <li><a href="#">Sold</a></li>
+            <li><a href="#">Off Market</a></li>
+            <li><a href="#">New Listings</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Buyers</a></li>
+            <li><a href="#">Sellers</a></li>
+            <li><a href="#">Luxury Leasing</a></li>
+            <li><a href="#">Investment</a></li>
+            <li><a href="#">Relocation</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Our Agents</a></li>
+            <li><a href="#">Offices</a></li>
+            <li><a href="#">In The Media</a></li>
+            <li><a href="#">Sunset Living</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Social + Newsletter -->
+      <div class="footer-social">
+        <h4>Follow Us</h4>
+        <div class="footer-social-icons">
+          <a href="#" class="footer-social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="footer-social-icon" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="#" class="footer-social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="footer-social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="footer-social-icon" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" class="footer-social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+        <h4 style="margin-top:16px;">Newsletter</h4>
+        <div class="footer-newsletter">
+          <input type="email" placeholder="Your email address">
+          <button type="submit">Subscribe</button>
+        </div>
+      </div>
+
+    </div><!-- /footer-top -->
+  </div>
+
+  <!-- Footer Bottom Bar -->
+  <div class="footer-bottom" style="padding-left:40px;padding-right:40px;">
+    <div class="footer-bottom-left">
+      &copy; 2024 The Oppenheim Group Real Estate. All Rights Reserved. &nbsp;·&nbsp; DRE #01948856
+    </div>
+    <div class="footer-bottom-right">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Accessibility</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </div>
+
+</footer>
+
+
+<!-- ============================================================
+     JAVASCRIPT – smooth scroll + filter pills + scroll effect
+============================================================ -->
+<script>
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// Search filter pills
+document.querySelectorAll('.filter-pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+  });
+});
+
+// Header scroll effect
+window.addEventListener('scroll', () => {
+  const header = document.querySelector('.site-header');
+  if (window.scrollY > 60) {
+    header.style.background = 'rgba(0,0,0,0.97)';
+    header.style.borderBottomColor = 'rgba(201,168,76,0.35)';
+  } else {
+    header.style.background = '#000000';
+    header.style.borderBottomColor = 'rgba(201,168,76,0.2)';
+  }
+});
+
+// Intersection Observer – fade-up animation
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.property-card, .agent-card, .press-article, .office-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
